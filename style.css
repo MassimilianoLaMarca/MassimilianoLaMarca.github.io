@@ -1,0 +1,382 @@
+/* Personal page of Massimiliano La Marca. One stylesheet, no dependencies. */
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #5a6472;
+  --rule: #e3ded4;
+  --link: #122b4a;
+  --accent: #c2841f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10161e;
+    --surface: #18212c;
+    --ink: #e6e9ed;
+    --muted: #9ba6b3;
+    --rule: #2a3645;
+    --link: #a9c6ea;
+    --accent: #d9a441;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+}
+
+.page {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+p {
+  margin: 0 0 1.05em;
+}
+
+cite {
+  font-style: italic;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr 10rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 7.6vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+.role {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.98rem;
+}
+
+.portrait {
+  position: relative;
+  width: 10rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  display: grid;
+  place-items: center;
+}
+
+.portrait .initials {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Section links ---------- */
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
+  margin-top: 3rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+.toc a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Sections ---------- */
+
+section {
+  margin-top: 3.75rem;
+  scroll-margin-top: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.9rem;
+  background: var(--accent);
+}
+
+h3 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.focus {
+  margin-top: 1.7rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.profiles {
+  margin-bottom: 0;
+}
+
+/* ---------- Current work ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.35rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.card .kind {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.card p {
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.card .more {
+  margin: auto 0 0;
+  padding-top: 0.3rem;
+}
+
+/* ---------- Dated lists: publications, positions, education ---------- */
+
+.pubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pubs li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.pubs li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.pubs .yr {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pubs .title {
+  font-weight: 600;
+}
+
+.pubs a {
+  white-space: nowrap;
+}
+
+details {
+  margin-top: 2.2rem;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+summary:hover {
+  color: var(--ink);
+}
+
+details[open] summary {
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  margin-top: 4.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+footer p {
+  margin-bottom: 0.4em;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 40rem) {
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .masthead {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    order: -1;
+    width: 7.5rem;
+  }
+
+  .lede {
+    font-size: 1.18rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .pubs li {
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .pubs a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media print {
+  .toc {
+    display: none;
+  }
+
+  details > *:not(summary) {
+    display: block;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+}

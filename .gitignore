@@ -1,0 +1,7 @@
+# Only the three files of the page are published. Everything else in this folder stays local.
+*
+!.gitignore
+!.nojekyll
+!index.html
+!style.css
+!photo.jpg
